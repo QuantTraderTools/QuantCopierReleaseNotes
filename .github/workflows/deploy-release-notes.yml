@@ -40,7 +40,26 @@ jobs:
       - name: Build static site
         env:
           FRONTEND_REPO_TOKEN: ${{ secrets.FRONTEND_REPO_TOKEN }}
-        run: npm run build
+        run: |
+          node -e '
+            const fs = require("fs");
+            const prev = JSON.parse(fs.readFileSync("public/releases.json", "utf8")).releases || [];
+            const dateByVer = Object.fromEntries(prev.map(r => [r.version, r.date]));
+            fs.writeFileSync("/tmp/prev_dates.json", JSON.stringify(dateByVer));
+          '
+          npm run fetch:releases
+          node -e '
+            const fs = require("fs");
+            const dateByVer = JSON.parse(fs.readFileSync("/tmp/prev_dates.json", "utf8"));
+            const data = JSON.parse(fs.readFileSync("public/releases.json", "utf8"));
+            for (const r of (data.releases || [])) {
+              if (dateByVer[r.version] && dateByVer[r.version] > (r.date || "")) {
+                r.date = dateByVer[r.version];
+              }
+            }
+            fs.writeFileSync("public/releases.json", JSON.stringify(data, null, 2));
+          '
+          npx next build
 
       - name: Decode Firebase Service Account
         id: firebase_sa
