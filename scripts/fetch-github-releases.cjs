@@ -201,7 +201,8 @@ async function main() {
       if (ghMap.has(cr.version)) {
         const gh = ghMap.get(cr.version);
         cr.url = gh.html_url || '';
-        cr.date = gh.published_at ? new Date(gh.published_at).toISOString().split('T')[0] : cr.date;
+        const ghDate = gh.published_at ? new Date(gh.published_at).toISOString().split('T')[0] : '';
+        cr.date = (cr.date && (!ghDate || cr.date > ghDate)) ? cr.date : (ghDate || cr.date);
       }
       allReleasesMap.set(cr.version, cr);
     }
