@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.0.0] - 2026-11-28
+## [1.0.0] - 2026-12-11
 
 ### Features
 - **Production AI Trade Signal Parser**: Full integration of decoupled AI parser microservice (`AI parser/server.py`) supporting local, cloud, and CLI inferences.

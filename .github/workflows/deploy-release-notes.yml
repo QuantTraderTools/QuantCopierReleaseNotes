@@ -48,7 +48,7 @@ jobs:
             const data = JSON.parse(fs.readFileSync("public/releases.json", "utf8"));
             for (const r of (data.releases || [])) {
               if (r.version === ver && ver === "1.0.0") {
-                r.date = "2026-11-28";
+                r.date = "2026-12-11";
               }
             }
             fs.writeFileSync("public/releases.json", JSON.stringify(data, null, 2));
