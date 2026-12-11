@@ -9,8 +9,6 @@
 - **AI Signal Engine Setup**: New onboarding step and Home card to choose the parser mode (Hybrid, AI Only, Regex Only), CLI/API provider and model, with a live parser health check and sandbox test.
 - **Fixed Lot Sizes**: New onboarding step and Home card to set a fixed lot size per symbol, plus per-symbol pip tolerances for forced market orders.
 - **Telegram QR Code Login**: Added QR-based Telegram sign-in to the login page (UI and API sidecar), as an alternative to phone number + OTP. Telegram sign-in is still used to verify your QuantCopier license.
-- **Pending Orders and Multilingual Closes**: The AI parser now places Buy/Sell Limit and Stop orders when a signal gives an entry price, understands close/cancel messages in more languages, and scopes a reply-to-close to the original signal.
-- **Secure License Checks**: License validation now goes through the checkLicense service; the app no longer embeds database credentials.
 
 ## Improvements
 
