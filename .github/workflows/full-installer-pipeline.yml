@@ -569,8 +569,10 @@ jobs:
           $appDir = (Resolve-Path ".").Path
           $content = $content -replace '(?m)^#define\s+ParentPath\s+.*$', "#define ParentPath `"$appDir`""
           $content = $content -replace '(?m)^OutputDir=.*$', "OutputDir=$env:RUNNER_TEMP"
-          $content = $content -replace '\{#ParentPath\}\\QuantCopierTelegramUI', $appDir
-          $content = $content -replace '\{#ParentPath\}/QuantCopierTelegramUI', $appDir
+          $content = $content -replace '(?m)^#define\s+ProjectDir\s+.*$', "#define ProjectDir `"$appDir`""
+          # Tolerate any local folder-name variant (QuantCopierTelegramUI, QuantCopierTelegramUI_AI, ...)
+          $content = $content -replace '\{#ParentPath\}\\QuantCopierTelegramUI\w*', $appDir
+          $content = $content -replace '\{#ParentPath\}/QuantCopierTelegramUI\w*', $appDir
           Set-Content -Path $tempIss -Value $content -Encoding UTF8
           echo "INNO_ISS=$tempIss" >> $env:GITHUB_OUTPUT
           echo "INNO_ISS_NAME=$($iss.Name)" >> $env:GITHUB_OUTPUT
