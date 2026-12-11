@@ -12,6 +12,8 @@ on:
       - 'firebase.json'
       - '.firebaserc'
       - 'CHANGELOG.md'
+      - 'md_docs/LATEST_RELEASE.md'
+      - 'VERSION'
       - 'package.json'
       - '.github/workflows/deploy-release-notes.yml'
   workflow_dispatch:
